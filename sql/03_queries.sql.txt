@@ -1,0 +1,91 @@
+-- ============================================
+-- UTZSHOP ManageHub - Analytical Queries
+-- 10 Key Business Intelligence Queries
+-- ============================================
+
+PROMPT ========================================
+PROMPT QUERY 1: Retrieve all branches with their addresses and phone numbers
+PROMPT ========================================
+SELECT branch_id, branch_address, branch_tel FROM Branch;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 2: List all staff names and their categories
+PROMPT ========================================
+SELECT s.staff_name, sc.category_name 
+FROM Staff s 
+JOIN StaffCategory sc ON s.category_id = sc.category_id;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 3: Display total inventory quantity for each product in all branches
+PROMPT ========================================
+SELECT i.product_id, SUM(i.inv_quantity) AS total_quantity
+FROM Inventory i
+GROUP BY i.product_id;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 4: Find all suppliers who have supplied products
+PROMPT ========================================
+SELECT DISTINCT s.supplier_name, s.supplier_email, s.supplier_tel
+FROM Supplier s
+JOIN Product p ON s.supplier_id = p.supplier_id;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 5: Get all attendance records where staff checked out
+PROMPT ========================================
+SELECT attend_id, staff_id, attend_date, attend_check_in, attend_check_out 
+FROM Attendance 
+WHERE attend_check_out IS NOT NULL;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 6: Calculate total salary expenditure for full-time staff
+PROMPT ========================================
+SELECT SUM(salary_per_month) AS total_salary_expenditure FROM Full_time;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 7: List sales records for a specific branch, sorted by sales date
+PROMPT ========================================
+SELECT sales_id, sales_date, sales_ringgit
+FROM Sales
+WHERE branch_id = 1
+ORDER BY sales_date;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 8: Retrieve the most expensive product in each branch
+PROMPT ========================================
+SELECT b.branch_id, b.branch_address, p.product_name, 
+       MAX(i.inv_price) AS highest_price, i.inv_quantity
+FROM Product p
+JOIN Inventory i ON p.product_id = i.product_id
+JOIN Branch b ON i.branch_id = b.branch_id
+GROUP BY b.branch_id, b.branch_address, p.product_name, i.inv_quantity;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 9: Calculate total sales per branch for current month
+PROMPT ========================================
+SELECT branch_id, SUM(sales_ringgit) AS monthly_sales
+FROM Sales
+WHERE EXTRACT(MONTH FROM sales_date) = EXTRACT(MONTH FROM SYSDATE)
+GROUP BY branch_id;
+PAUSE Press Enter to continue...
+
+PROMPT ========================================
+PROMPT QUERY 10: Calculate total restocking cost per supplier exceeding RM 1,000
+PROMPT ========================================
+SELECT r.supplier_id, s.supplier_name,
+       SUM(r.restock_quantity * r.restock_price) AS total_restock_cost
+FROM Restock r
+JOIN Supplier s ON r.supplier_id = s.supplier_id
+GROUP BY r.supplier_id, s.supplier_name
+HAVING SUM(r.restock_quantity * r.restock_price) > 1000;
+
+PROMPT ========================================
+PROMPT All queries executed successfully!
+PROMPT ========================================

@@ -1,0 +1,138 @@
+-- ============================================
+-- UTZSHOP ManageHub - Database Schema (DDL)
+-- ICT501 Database Management Systems
+-- ============================================
+
+-- Drop tables
+DROP TABLE Sales CASCADE CONSTRAINTS;
+DROP TABLE Restock CASCADE CONSTRAINTS;
+DROP TABLE Attendance CASCADE CONSTRAINTS;
+DROP TABLE Full_time CASCADE CONSTRAINTS;
+DROP TABLE Part_time CASCADE CONSTRAINTS;
+DROP TABLE Inventory CASCADE CONSTRAINTS;
+DROP TABLE Product CASCADE CONSTRAINTS;
+DROP TABLE Staff CASCADE CONSTRAINTS;
+DROP TABLE Supplier CASCADE CONSTRAINTS;
+DROP TABLE Branch CASCADE CONSTRAINTS;
+DROP TABLE StaffCategory CASCADE CONSTRAINTS;
+
+-- 1. Branch Table
+CREATE TABLE Branch (
+    branch_id INT PRIMARY KEY,
+    branch_address VARCHAR2(255),
+    branch_tel VARCHAR2(20),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 2. StaffCategory Table
+CREATE TABLE StaffCategory (
+    category_id INT PRIMARY KEY,
+    category_name VARCHAR2(100)
+);
+
+-- 3. Supplier Table
+CREATE TABLE Supplier (
+    supplier_id INT PRIMARY KEY,
+    supplier_name VARCHAR2(100),
+    supplier_contact_name VARCHAR2(100),
+    supplier_email VARCHAR2(100),
+    supplier_address VARCHAR2(255),
+    supplier_tel VARCHAR2(20),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 4. Staff Table
+CREATE TABLE Staff (
+    staff_id INT PRIMARY KEY,
+    branch_id INT REFERENCES Branch(branch_id),
+    category_id INT REFERENCES StaffCategory(category_id),
+    staff_name VARCHAR2(100),
+    staff_tel VARCHAR2(20),
+    staff_email VARCHAR2(100),
+    staff_address VARCHAR2(255),
+    staff_username VARCHAR2(50) UNIQUE,
+    staff_password VARCHAR2(100),
+    staff_birth DATE,
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 5. Full_time Table
+CREATE TABLE Full_time (
+    staff_id INT PRIMARY KEY REFERENCES Staff(staff_id),
+    salary_per_month NUMBER(10,2),
+    working_days INT,
+    annual_leave INT
+);
+
+-- 6. Part_time Table
+CREATE TABLE Part_time (
+    staff_id INT PRIMARY KEY REFERENCES Staff(staff_id),
+    salary_per_hour NUMBER(10,2),
+    working_hours INT,
+    contract_duration VARCHAR2(50)
+);
+
+-- 7. Attendance Table
+CREATE TABLE Attendance (
+    attend_id INT PRIMARY KEY,
+    staff_id INT REFERENCES Staff(staff_id),
+    attend_status VARCHAR2(50),
+    attend_date DATE,
+    attend_check_in TIMESTAMP,
+    attend_check_out TIMESTAMP,
+    attend_remarks VARCHAR2(255),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 8. Product Table
+CREATE TABLE Product (
+    product_id INT PRIMARY KEY,
+    supplier_id INT REFERENCES Supplier(supplier_id),
+    product_name VARCHAR2(100),
+    product_category VARCHAR2(100),
+    product_ori_price NUMBER(10,2),
+    product_total_quantity INT,
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 9. Inventory Table
+CREATE TABLE Inventory (
+    inv_id INT PRIMARY KEY,
+    product_id INT REFERENCES Product(product_id),
+    branch_id INT REFERENCES Branch(branch_id),
+    inv_quantity INT,
+    inv_price NUMBER(10,2),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 10. Restock Table
+CREATE TABLE Restock (
+    restock_id INT PRIMARY KEY,
+    supplier_id INT REFERENCES Supplier(supplier_id),
+    inv_id INT REFERENCES Inventory(inv_id),
+    restock_quantity INT,
+    restock_price NUMBER(10,2),
+    restock_status VARCHAR2(50),
+    restock_payment VARCHAR2(50),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- 11. Sales Table
+CREATE TABLE Sales (
+    sales_id INT PRIMARY KEY,
+    branch_id INT REFERENCES Branch(branch_id),
+    sales_date DATE,
+    sales_ringgit NUMBER(10,2),
+    created_at DATE,
+    updated_at DATE
+);
+
+-- Verify tables created
+SELECT table_name FROM user_tables ORDER BY table_name;

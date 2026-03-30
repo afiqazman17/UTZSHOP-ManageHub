@@ -1,0 +1,119 @@
+# UTZSHOP ManageHub - Data Dictionary
+
+## Branch Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| branch_id | INT | NO | Primary key, unique branch identifier |
+| branch_address | VARCHAR2(255) | YES | Physical address of branch |
+| branch_tel | VARCHAR2(20) | YES | Branch phone number |
+| created_at | DATE | YES | Record creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## StaffCategory Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| category_id | INT | NO | Primary key |
+| category_name | VARCHAR2(100) | YES | Job role name (Manager, Cashier, etc.) |
+
+## Staff Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| staff_id | INT | NO | Primary key |
+| branch_id | INT | YES | Foreign key to Branch |
+| category_id | INT | YES | Foreign key to StaffCategory |
+| staff_name | VARCHAR2(100) | YES | Employee full name |
+| staff_tel | VARCHAR2(20) | YES | Contact number |
+| staff_email | VARCHAR2(100) | YES | Email address |
+| staff_address | VARCHAR2(255) | YES | Home address |
+| staff_username | VARCHAR2(50) | YES | Login username (unique) |
+| staff_password | VARCHAR2(100) | YES | Login password |
+| staff_birth | DATE | YES | Date of birth |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Full_time Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| staff_id | INT | NO | Primary key, foreign key to Staff |
+| salary_per_month | NUMBER(10,2) | YES | Monthly salary |
+| working_days | INT | YES | Days worked per month |
+| annual_leave | INT | YES | Annual leave entitlement |
+
+## Part_time Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| staff_id | INT | NO | Primary key, foreign key to Staff |
+| salary_per_hour | NUMBER(10,2) | YES | Hourly wage |
+| working_hours | INT | YES | Hours worked per week |
+| contract_duration | VARCHAR2(50) | YES | Contract period |
+
+## Attendance Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| attend_id | INT | NO | Primary key |
+| staff_id | INT | YES | Foreign key to Staff |
+| attend_status | VARCHAR2(50) | YES | Present, Absent, Late |
+| attend_date | DATE | YES | Attendance date |
+| attend_check_in | TIMESTAMP | YES | Check-in time |
+| attend_check_out | TIMESTAMP | YES | Check-out time |
+| attend_remarks | VARCHAR2(255) | YES | Additional notes |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Product Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| product_id | INT | NO | Primary key |
+| supplier_id | INT | YES | Foreign key to Supplier |
+| product_name | VARCHAR2(100) | YES | Product name |
+| product_category | VARCHAR2(100) | YES | Category (Case, Cable, etc.) |
+| product_ori_price | NUMBER(10,2) | YES | Original price |
+| product_total_quantity | INT | YES | Total quantity across all branches |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Inventory Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| inv_id | INT | NO | Primary key |
+| product_id | INT | YES | Foreign key to Product |
+| branch_id | INT | YES | Foreign key to Branch |
+| inv_quantity | INT | YES | Quantity in this branch |
+| inv_price | NUMBER(10,2) | YES | Selling price at this branch |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Supplier Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| supplier_id | INT | NO | Primary key |
+| supplier_name | VARCHAR2(100) | YES | Company name |
+| supplier_contact_name | VARCHAR2(100) | YES | Contact person name |
+| supplier_email | VARCHAR2(100) | YES | Contact email |
+| supplier_address | VARCHAR2(255) | YES | Company address |
+| supplier_tel | VARCHAR2(20) | YES | Contact phone |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Restock Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| restock_id | INT | NO | Primary key |
+| supplier_id | INT | YES | Foreign key to Supplier |
+| inv_id | INT | YES | Foreign key to Inventory |
+| restock_quantity | INT | YES | Quantity ordered |
+| restock_price | NUMBER(10,2) | YES | Unit price paid |
+| restock_status | VARCHAR2(50) | YES | Completed, Pending, Cancelled |
+| restock_payment | VARCHAR2(50) | YES | Paid, Unpaid, Partial |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
+
+## Sales Table
+| Column | Type | Nullable | Description |
+|--------|------|----------|-------------|
+| sales_id | INT | NO | Primary key |
+| branch_id | INT | YES | Foreign key to Branch |
+| sales_date | DATE | YES | Transaction date |
+| sales_ringgit | NUMBER(10,2) | YES | Total sales amount |
+| created_at | DATE | YES | Creation timestamp |
+| updated_at | DATE | YES | Last update timestamp |
